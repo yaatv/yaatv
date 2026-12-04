@@ -138,7 +138,7 @@ upload-limit warnings do not block local rendering.
 
 ## Media Tools & Environment (`--install-ffmpeg`, `--scry`)
 
-- **Tool Resolution**: `yaatv` searches for `ffmpeg` and `ffprobe` in standard platform locations, local application data directories (`%LOCALAPPDATA%\yaatv\bin` on Windows, `~/.local/share/yaatv/bin` on Linux/macOS), and the system `PATH`.
+- **Tool Resolution**: `yaatv` searches for `ffmpeg` and `ffprobe` in standard platform locations, local application data directories (`%LOCALAPPDATA%\yaatv\bin` on Windows, `~/.local/share/yaatv/bin` on Linux, `~/Library/Application Support/yaatv/bin` on macOS), and the system `PATH`.
 - **`--install-ffmpeg`**: Automated download and extraction of static builds for the current operating system from upstream release repositories.
 - **`--scry`**: Environment diagnostic command. Probes for local media binaries, reports versions, checks write permissions in target directories, and validates system readiness without creating a video.
 

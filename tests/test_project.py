@@ -497,6 +497,13 @@ def test_obsolete_website_and_deployment_files_are_removed() -> None:
         assert not path.exists(), f"Obsolete website file or directory should not exist: {path}"
 
 
+def test_architecture_doc_matches_app_managed_ffmpeg_paths() -> None:
+    repo_root = Path(__file__).resolve().parents[1]
+    architecture = (repo_root / "docs" / "ARCHITECTURE.md").read_text(encoding="utf-8")
+    assert "~/Library/Application Support/yaatv/bin" in architecture
+    assert "~/.local/share/yaatv/bin on Linux/macOS" not in architecture
+
+
 def test_core_engineering_docs_and_assets_remain() -> None:
     repo_root = Path(__file__).resolve().parents[1]
     required_paths = [
